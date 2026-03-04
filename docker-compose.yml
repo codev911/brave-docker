@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  brave:
+    image: kasmweb/brave:1.18.0-rolling-daily
+    container_name: brave-browser
+    environment:
+      - VNC_PW=${VNC_PW}
+
+    ports:
+      - "6901:6901"
+
+    shm_size: "2g"
+    restart: unless-stopped
+
+    volumes:
+      - ./brave_data:/home/kasm-user
